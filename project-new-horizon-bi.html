@@ -3,14 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/project-new-horizon-bi.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/project-new-horizon-bi.html" />
+  <meta property="og:title" content="New Horizon Academy – End-to-End BI &amp; Data Warehouse Case Study | Abdullah Habashy" />
+  <meta property="og:description" content="End-to-End Business Intelligence and Data Warehouse architecture for New Horizon Academy using FastAPI, SQL Server, SSIS ETL Pipelines, Star Schema, and Power BI." />
+  <meta property="og:image" content="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/step10-main-dashboard.png" />
+  <meta property="og:image:alt" content="New Horizon Academy – End-to-End BI &amp; Data Warehouse Case Study | Abdullah Habashy" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New Horizon Academy – End-to-End BI &amp; Data Warehouse Case Study | Abdullah Habashy" />
+  <meta name="twitter:description" content="End-to-End Business Intelligence and Data Warehouse architecture for New Horizon Academy using FastAPI, SQL Server, SSIS ETL Pipelines, Star Schema, and Power BI." />
+  <meta name="twitter:image" content="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/step10-main-dashboard.png" />
+
+  <script>
+    /* Apply saved theme before first paint (prevents a flash) */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        d.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
   <title>New Horizon Academy – End-to-End BI &amp; Data Warehouse Case Study | Abdullah Habashy</title>
   <meta name="description" content="End-to-End Business Intelligence and Data Warehouse architecture for New Horizon Academy using FastAPI, SQL Server, SSIS ETL Pipelines, Star Schema, and Power BI." />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a class="logo" href="index.html#home" aria-label="Home">
         <img src="favicon.png" alt="Abdullah Habashy Logo">
       </a>
@@ -24,10 +55,10 @@
     </nav>
   </header>
 
-  <main class="section">
+  <main id="main" class="section">
     <div class="section-title">
       <p>Case Study</p>
-      <h2>New Horizon Academy – End-to-End BI &amp; Data Warehouse</h2>
+      <h1>New Horizon Academy – End-to-End BI &amp; Data Warehouse</h1>
     </div>
 
     <!-- Executive Overview Card -->
@@ -77,7 +108,7 @@
     <img
       src="step1-cmd-fastapi.png"
       alt="FastAPI Uvicorn Local Server Running via Command Prompt"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <div class="grid two-col" style="margin-top: 20px;">
@@ -89,7 +120,7 @@
         <img
           src="step2-erp-dashboard.png"
           alt="Language Institute ERP Web Dashboard Interface"
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
         />
       </article>
 
@@ -101,7 +132,7 @@
         <img
           src="step3-erp-openapi.png"
           alt="ERP OpenAPI JSON Catalog Schema"
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
         />
       </article>
     </div>
@@ -128,7 +159,7 @@
     <img
       src="step4-ssis-control-flow.png"
       alt="SSIS Package Control Flow with Truncate, Staging, and Fact Loads"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <article class="card wide" style="margin-top: 24px;">
@@ -141,7 +172,7 @@
     <img
       src="step5-ssis-data-flow-staging.png"
       alt="SSIS Data Flow Extracting ERP Tables to Staging"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <article class="card wide" style="margin-top: 24px;">
@@ -154,7 +185,7 @@
     <img
       src="step6-ssis-load-dimensions.png"
       alt="SSIS Data Flow Loading Dimensional Tables"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <article class="card wide" style="margin-top: 24px;">
@@ -167,7 +198,7 @@
     <img
       src="step7-ssis-lookups-fact.png"
       alt="SSIS Multi-Lookup Pipeline for FactExamResult, FactAttendance, and FactPayment"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <!-- CHAPTER 3 -->
@@ -190,7 +221,7 @@
     <img
       src="step8-dw-star-schema.png"
       alt="Optimized Star Schema Data Warehouse Model in Power BI"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <!-- CHAPTER 4 -->
@@ -209,7 +240,7 @@
         <img
           src="step9-dashboard-cover.png"
           alt="New Horizon Academy Analysis Dashboard Cover Page"
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
         />
       </article>
 
@@ -250,7 +281,7 @@
     <img
       src="step10-main-dashboard.png"
       alt="New Horizon Academy Power BI Analytics Executive Dashboard"
-      class="case-study-image"
+      class="case-study-image" loading="lazy" decoding="async"
     />
 
     <!-- CHAPTER 5 -->

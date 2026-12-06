@@ -3,6 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d16" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/project-nova-medical.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/project-nova-medical.html" />
+  <meta property="og:title" content="Nova Medical Center Analytics | Abdullah Habashy" />
+  <meta property="og:description" content="Nova Medical Center Healthcare Analytics case study by Abdullah Habashy." />
+  <meta property="og:image" content="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/nova-executive-overview.png" />
+  <meta property="og:image:alt" content="Nova Medical Center Analytics | Abdullah Habashy" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nova Medical Center Analytics | Abdullah Habashy" />
+  <meta name="twitter:description" content="Nova Medical Center Healthcare Analytics case study by Abdullah Habashy." />
+  <meta name="twitter:image" content="https://abdullahhabashy85-creator.github.io/abdullah-portfolio/nova-executive-overview.png" />
+
+  <script>
+    /* Apply saved theme before first paint (prevents a flash) */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("portfolio-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        d.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
 
   <title>Nova Medical Center Analytics | Abdullah Habashy</title>
 
@@ -12,13 +41,15 @@
   />
 
   <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
 
       <a class="logo" href="index.html" aria-label="Home">
         <img src="favicon.png" alt="Abdullah Habashy Logo" />
@@ -35,7 +66,7 @@
   </header>
 
 
-  <main>
+  <main id="main">
 
     <section class="section" id="overview">
 
@@ -130,7 +161,7 @@
         <h3>Executive Overview</h3>
 
         <img
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
           src="nova-executive-overview.png"
           alt="Nova Medical Center Executive Overview Dashboard"
         />
@@ -149,7 +180,7 @@
         <h3>Patient Analysis</h3>
 
         <img
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
           src="nova-patient-analysis.png"
           alt="Nova Medical Center Patient Analysis Dashboard"
         />
@@ -168,7 +199,7 @@
         <h3>Operation Analysis</h3>
 
         <img
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
           src="nova-operation-analysis.png"
           alt="Nova Medical Center Operation Analysis Dashboard"
         />
@@ -187,7 +218,7 @@
         <h3>Financial Analysis</h3>
 
         <img
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
           src="nova-financial-analysis.png"
           alt="Nova Medical Center Financial Analysis Dashboard"
         />
@@ -206,7 +237,7 @@
         <h3>Recommendations</h3>
 
         <img
-          class="case-study-image"
+          class="case-study-image" loading="lazy" decoding="async"
           src="nova-recommendations.png"
           alt="Nova Medical Center Recommendations Dashboard"
         />
@@ -335,6 +366,6 @@
     </p>
   </footer>
 
-   <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

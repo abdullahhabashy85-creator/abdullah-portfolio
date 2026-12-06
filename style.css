@@ -18,7 +18,8 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
   background:
     radial-gradient(
       circle at 15% 0%,
@@ -2060,4 +2061,265 @@ html[data-theme="light"] .project-card .project-link {
   .spec-item strong { font-size: 14px; }
   .cert-actions { flex-direction: column; }
   .academic-card { flex-direction: column; text-align: center; }
+}
+
+
+/* ========================================
+   PROFESSIONAL POLISH
+   (accessibility, mobile menu, small fixes)
+======================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+
+/* Skip link + visible keyboard focus */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus { top: 12px; }
+
+:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* Anchored sections should not hide under the sticky header */
+.section { scroll-margin-top: 84px; }
+#home { scroll-margin-top: 0; }
+
+/* Section labels were oversized (22px) */
+.section-title p {
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+
+/* Hero should still be visible when JavaScript is unavailable */
+html:not(.js) .hero-premium .hero-content > *,
+html:not(.js) .hero-premium .hero-visual .hero-image-shell,
+html:not(.js) .hero-premium .hero-visual .hero-tool-strip {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  animation: none;
+}
+
+/* Release GPU hints once an element has finished revealing */
+.reveal.is-visible { will-change: auto; }
+
+/* Hero fills the first screen on desktop (mobile-friendly units) */
+@media (min-width: 901px) {
+  .hero-premium { min-height: calc(100svh - 81px); }
+}
+
+/* Dashboards keep their title/KPI row visible when cropped */
+.project-card .project-image { object-position: top center; }
+
+/* Navigation: active link */
+.nav-links a { position: relative; padding: 6px 0; }
+.nav-links a.is-active { color: var(--text); }
+.nav-links a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-2);
+}
+
+/* Navigation: mobile menu button (hidden on desktop) */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 22px 14px;
+    font-size: 16px;
+    background: var(--header-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.is-open { display: flex; }
+
+  .nav-links a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links a:last-child { border-bottom: 0; }
+  .nav-links a.is-active::after { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span { transition: none; }
+}
+
+/* Projects without a case-study page yet */
+.project-card .project-link.is-disabled {
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-color: var(--line);
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.project-card .project-link.is-disabled::before,
+.project-card .project-link.is-disabled::after { content: none; }
+
+/* Contact links react to hover/focus */
+.contact-card a {
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.contact-card a:hover,
+.contact-card a:focus-visible {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+/* Light theme: certificate hover used a dark shadow */
+html[data-theme="light"] .cert-card:hover {
+  box-shadow: 0 24px 60px var(--shadow);
+}
+
+/* Print: clean output for recruiters who print the page */
+@media print {
+  .site-header, .site-loader, .scroll-progress, .back-to-top, .hero-orb { display: none !important; }
+  .reveal, .hero-premium .hero-content > *, .hero-premium .hero-visual > * { opacity: 1 !important; transform: none !important; filter: none !important; }
+  body { background: #ffffff; color: #000000; }
+}
+
+
+/* ========================================
+   CASE-STUDY PAGES
+======================================== */
+
+/* h1 inside .section-title inherited the 72px global size */
+.section-title h1 {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(30px, 4.6vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* KPI cards: make the number the focus (index "Skills" cards are unaffected) */
+.section:not(#skills) .skills-grid .card h3 {
+  margin-bottom: 4px;
+  color: var(--accent-2);
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.15;
+}
+
+.section:not(#skills) .skills-grid .card p { margin: 0; }
+
+/* Inline code (file names, DAX measures, endpoints) */
+code {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+/* Click-to-enlarge dashboards */
+html.js .case-study-image { cursor: zoom-in; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 40px);
+  background: rgba(3, 7, 18, 0.92);
+  cursor: zoom-out;
+  animation: lightboxIn 0.2s ease;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.lightbox-open { overflow: hidden; }
+
+@keyframes lightboxIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox { animation: none; }
 }
